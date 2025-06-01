@@ -4,15 +4,52 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
+import {
+  effects,
+  FararuCoreModule,
+  FararuDesignSystemLibModule,
+  FararuToastModule,
+  ModalModule,
+  FararuTranslateModule,
+  FararuSharedModule,
+  FararuGenralTemplatesModule,
+  ShortcutModule,
+} from 'fararu-common-lib';
+import { EffectsModule } from '@ngrx/effects';
+import { StoreDevtoolsModule } from '@ngrx/store-devtools';
+import {
+  NgHttpCachingConfig,
+  NgHttpCachingModule,
+  NgHttpCachingStrategy,
+} from 'ng-http-caching';
+import { HttpRequest } from '@angular/common/http';
+import { TestComponent } from './test/test.component';
+import { LoginComponent } from './login/login.component';
+
+const ngHttpCachingConfig: NgHttpCachingConfig = {
+  lifetime: 1000 * 60 * 60 * 2, // cache expire after 120 minutes,
+  cacheStrategy: NgHttpCachingStrategy.DISALLOW_ALL,
+  getKey: (req: HttpRequest<unknown>): string | undefined => req.url,
+};
+
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
+  declarations: [AppComponent, TestComponent, LoginComponent],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FararuCoreModule,
+    FararuDesignSystemLibModule,
+    NgHttpCachingModule.forRoot(ngHttpCachingConfig),
+    EffectsModule.forRoot(effects),
+    StoreDevtoolsModule.instrument(),
+    FararuToastModule.forRoot(),
+    FararuTranslateModule.forRoot(),
+    ModalModule,
+    FararuSharedModule,
+    FararuGenralTemplatesModule,
+    ShortcutModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

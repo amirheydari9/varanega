@@ -33,15 +33,52 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
+              "src/favicon.ico",
+              "src/assets",
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "config",
+                "output": "/config"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/fararu-common-lib/assets",
+                "output": "/assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "i18n",
+                "output": "/i18n"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/fararu-common-lib/i18n",
+                "output": "/i18n"
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "node_modules/fararu-common-lib/assets/css/design-system-framework-styles.scss",
+              {
+                "input": "src/assets/css/fa-font.css",
+                "bundleName": "fa-font",
+                "inject": false
+              },
+              {
+                "input": "src/assets/css/en-font.css",
+                "bundleName": "en-font",
+                "inject": false
+              }
             ],
-            "scripts": []
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/fararu-common-lib/assets/js/wijmo.culture.fa.js"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules/fararu-common-lib/assets/css"
+              ]
+            }
           },
           "configurations": {
             "production": {
@@ -102,8 +139,22 @@
             ],
             "scripts": []
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
         }
       }
     }
+  },
+  "cli": {
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }
