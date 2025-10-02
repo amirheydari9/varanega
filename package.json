@@ -23,7 +23,7 @@
     "tslib": "^2.3.0",
     "zone.js": "~0.14.10",
     "@angular/cdk": "^18.2.6",
-    "@grapecity/wijmo.all": "^5.20241.19",
+    "@grapecity/wijmo.all": "5.20241.19",
     "@ng-bootstrap/ng-bootstrap": "^17.0.0",
     "@ngrx/effects": "^18.0.2",
     "@ngrx/store": "^18.0.2",
