@@ -2,7 +2,7 @@
   "ignoreAccessNode": false,
   "version": "0/02",
   "api": {
-    "baseUrl": ""
+    "baseUrl": "http://94.182.171.210:55440"
   },
   "remotes": {}
 }

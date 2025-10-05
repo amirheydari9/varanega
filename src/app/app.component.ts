@@ -1,14 +1,14 @@
-import { DOCUMENT } from '@angular/common';
-import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { ConfigSandbox, SessionNames } from 'fararu-common-lib';
+import {DOCUMENT} from '@angular/common';
+import {ChangeDetectorRef, Component, Inject} from '@angular/core';
+import {TranslateService} from '@ngx-translate/core';
+import {ConfigSandbox, SessionNames} from 'fararu-common-lib';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
   globalLoadingShowState: boolean = false;
 
   constructor(
@@ -24,8 +24,6 @@ export class AppComponent implements OnInit {
       if (needUpdate) this._cdr.detectChanges();
     });
   }
-
-  ngOnInit() {}
 
   private _setLocalize(lang: string) {
     this.translateService.use(lang);

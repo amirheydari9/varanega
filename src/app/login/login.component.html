@@ -9,26 +9,29 @@
     </p>
   </header>
 
-  <div *ngIf="showLoginForm" class="login-container">
-    <ui-textbox
-      class="login-input"
-      [placeholder]="'Username'"
-      [(ngModel)]="username"
-    />
-    <ui-textbox
-      class="login-input"
-      type="password"
-      [placeholder]="'Password'"
-      [(ngModel)]="password"
-    />
-    <ui-button
-      class="login-btn"
-      color="primary"
-      varient="outline"
-      (click)="login()"
+  @if (showLoginForm) {
+    <div class="login-container">
+      <ui-textbox
+        class="login-input"
+        [placeholder]="'Username'"
+        [(ngModel)]="username"
+      />
+      <ui-textbox
+        class="login-input"
+        type="password"
+        [placeholder]="'Password'"
+        [(ngModel)]="password"
+      />
+      <ui-button
+        class="login-btn"
+        color="primary"
+        varient="outline"
+        (click)="login()"
       >Login</ui-button
-    >
-  </div>
+      >
+    </div>
+
+  }
 
   <nav class="login-nav">
     <a class="nav-link" [routerLink]="['/sample']">Sample </a>

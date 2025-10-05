@@ -15,7 +15,7 @@ export class LoginComponent implements OnInit {
   constructor(
     private _authSandbox: AuthSandbox,
     private _toastService: FararuToastService,
-    private router: Router
+    private _router: Router
   ) {}
 
   ngOnInit(): void {
@@ -24,7 +24,7 @@ export class LoginComponent implements OnInit {
 
     this._authSandbox.loginLoaded$.subscribe((loaded) => {
       if (loaded) {
-        this.router.navigate(['/sample']);
+        this._router.navigate(['/sample']);
       }
     });
   }

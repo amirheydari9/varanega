@@ -22,6 +22,7 @@ import {HttpRequest} from '@angular/common/http';
 import {TestComponent} from './test/test.component';
 import {LoginComponent} from './login/login.component';
 import {SampleComponent} from './sample/sample.component';
+import {StoreModule} from '@ngrx/store';
 
 const ngHttpCachingConfig: NgHttpCachingConfig = {
   lifetime: 1000 * 60 * 60 * 2, // cache expire after 120 minutes,
@@ -38,6 +39,7 @@ const ngHttpCachingConfig: NgHttpCachingConfig = {
     FararuDesignSystemLibModule,
     NgHttpCachingModule.forRoot(ngHttpCachingConfig),
     EffectsModule.forRoot(effects),
+    StoreModule.forRoot({}),
     StoreDevtoolsModule.instrument(),
     FararuToastModule.forRoot(),
     FararuTranslateModule.forRoot(),
