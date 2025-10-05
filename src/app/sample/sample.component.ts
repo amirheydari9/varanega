@@ -24,7 +24,7 @@ export class SampleComponent implements OnInit {
     [HttpHeaderNames.FETCH_REASON]: '0',
   };
   oDataServer: string;
-  config: GeneralDataEntryConfig<ManufacturerDataType>;
+  config!: GeneralDataEntryConfig<ManufacturerDataType>;
 
   constructor(private _appConfigService: AppConfigService) {
     this.oDataServer = this._appConfigService.config.api.baseUrl;
@@ -33,7 +33,7 @@ export class SampleComponent implements OnInit {
   ngOnInit(): void {
     this.config = {
       formConfig: {
-        code: {
+        manufacturerCode: {
           label: 'کد',
           formConfig: {
             type: 'textbox',
