@@ -35,7 +35,7 @@ export class LoginComponent implements OnInit {
         username: this.username, //'varanegar',
         password: this.password,
         accYear: 1404,
-        centerId: 2,
+        centerId: 1,
         rememberMe: true,
       });
     } else {
