@@ -11,7 +11,7 @@ import {
   OdataHttpHeaders,
 } from 'fararu-common-lib';
 
-interface UnitModelInterface {
+type UnitModelType = {
   id: number;
   unitCode: string;
   unitName: string;
@@ -26,14 +26,14 @@ interface UnitModelInterface {
 })
 export class SampleComponent implements OnInit {
 
-  readonly ODataEntity = 'ManufacturerModel';
+  readonly ODataEntity = 'UnitModel';
   readonly ODataTable: string = GeneralODataTableName;
 
   oDataHttpHeaders: OdataHttpHeaders = {
     [HttpHeaderNames.FETCH_REASON]: '0',
   };
   oDataServer: string;
-  config!: GeneralDataEntryConfig<ManufacturerDataType>;
+  config!: GeneralDataEntryConfig<Partial<UnitModelType>>;
 
   constructor(
     private _appConfigService: AppConfigService,
@@ -45,68 +45,35 @@ export class SampleComponent implements OnInit {
   ngOnInit(): void {
     this.config = {
       formConfig: {
-        manufacturerCode: {
-          label: 'کد',
+        unitCode: {
+          label: 'کد واحد',
           formConfig: {
             type: 'textbox',
             inputType: 'string',
-            maxlength: 10,
+            maxlength: 9,
             validators: [
-              {
-                name: 'required',
-                validator: Validators.required,
-              },
+              {name: 'required', validator: Validators.required},
             ],
-          },
-        },
-        manufacturerName: {
-          label: 'نام',
-          formConfig: {
-            type: 'textbox',
-            maxlength: 30,
-            disabled2: {
-              dependencies: ['manufacturerCode'],
-              setup: (currentValues, previousValues) => {
-                if (currentValues.manufacturerCode) return false;
-                else return true;
-              },
-            },
-            validators: [
-              {
-                name: 'required',
-                validator: Validators.required,
-              },
-            ],
-          },
-        },
-        dlCode: {
-          label: 'کد تفصیل',
-          formConfig: {
-            type: 'textbox',
-            inputType: 'number',
-            maxlength: 10,
           },
           listConfig: {
             dataType: GridColumnDataTypes.STRING,
           },
         },
-        manufacturerCode2: {
-          label: 'کد ثانویه',
+        unitName: {
+          label: 'نام واحد',
           formConfig: {
             type: 'textbox',
             inputType: 'string',
-            maxlength: 3,
-            dynamicConfig: {
-              dependencies: ['dlCode'],
-              setup: (currentValues, previousValues, config) => {
-                if (currentValues.dlCode)
-                  config.validators = [
-                    {name: 'required', validator: Validators.required},
-                  ];
-                else config.validators = [];
-                return config;
+            maxlength: 50,
+            disabled2: {
+              dependencies: ['unitCode'],
+              setup: (currentValues) => {
+                return !currentValues.unitCode;
               },
             },
+            validators: [
+              {name: 'required', validator: Validators.required},
+            ],
           },
           listConfig: {
             dataType: GridColumnDataTypes.STRING,
@@ -120,38 +87,26 @@ export class SampleComponent implements OnInit {
             columnWidth: 12,
             conditionalValue(userTouchedField) {
               return {
-                dependencies: [
-                  'manufacturerName',
-                  'manufacturerCode',
-                  'dlCode',
-                ],
+                dependencies: ['unitCode', 'unitName'],
                 setup: (currentValues, previousValues) => {
-                  let description = '';
-                  if (currentValues.manufacturerCode)
-                    description += `${currentValues.manufacturerCode} `;
-                  if (currentValues.manufacturerName)
-                    description += `${currentValues.manufacturerName} `;
-                  if (currentValues.dlCode)
-                    description += `( کد تفضیل ${currentValues.dlCode})`;
-                  return description;
+                  if (userTouchedField) return currentValues.description;
+                  const {unitCode, unitName} = currentValues;
+                  if (unitCode && unitName) {
+                    return `${unitCode} - ${unitName}`;
+                  }
+                  return '';
                 },
               };
             },
           },
           listConfig: {
-            visible: false,
+            visible: false
           },
         },
       },
     };
-    this._cdr.detectChanges()
-  }
-}
 
-type ManufacturerDataType = {
-  manufacturerCode: string;
-  manufacturerName: string;
-  dlCode: number;
-  manufacturerCode2: string;
-  description: string;
-};
+    this._cdr.detectChanges();
+  }
+
+}
