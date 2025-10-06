@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
-import { Component, OnInit } from '@angular/core';
-import { Validators } from '@angular/forms';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {Validators} from '@angular/forms';
 import {
   AppConfigService,
   GeneralDataEntryConfig,
@@ -11,12 +11,21 @@ import {
   OdataHttpHeaders,
 } from 'fararu-common-lib';
 
+interface UnitModelInterface {
+  id: number;
+  unitCode: string;
+  unitName: string;
+  description: string;
+}
+
 @Component({
   selector: 'app-sample',
   templateUrl: './sample.component.html',
   styleUrl: './sample.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SampleComponent implements OnInit {
+
   readonly ODataEntity = 'ManufacturerModel';
   readonly ODataTable: string = GeneralODataTableName;
 
@@ -26,7 +35,10 @@ export class SampleComponent implements OnInit {
   oDataServer: string;
   config!: GeneralDataEntryConfig<ManufacturerDataType>;
 
-  constructor(private _appConfigService: AppConfigService) {
+  constructor(
+    private _appConfigService: AppConfigService,
+    private _cdr: ChangeDetectorRef
+  ) {
     this.oDataServer = this._appConfigService.config.api.baseUrl;
   }
 
@@ -89,7 +101,7 @@ export class SampleComponent implements OnInit {
               setup: (currentValues, previousValues, config) => {
                 if (currentValues.dlCode)
                   config.validators = [
-                    { name: 'required', validator: Validators.required },
+                    {name: 'required', validator: Validators.required},
                   ];
                 else config.validators = [];
                 return config;
@@ -132,6 +144,7 @@ export class SampleComponent implements OnInit {
         },
       },
     };
+    this._cdr.detectChanges()
   }
 }
 
